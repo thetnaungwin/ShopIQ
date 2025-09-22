@@ -703,16 +703,7 @@ if ($isLoggedIn) {
                     await removeFromWishlist(productId);
                 }
             });
-            
-            // Add to cart from wishlist
-            document.addEventListener('click', async (e) => {
-                if (e.target.closest('.add-to-cart')) {
-                    const btn = e.target.closest('.add-to-cart');
-                    const productId = btn.dataset.productId;
-                    await addToCartFromWishlist(productId);
-                }
-            });
-            
+                    
             // Clear wishlist
             document.getElementById('clearWishlistBtn')?.addEventListener('click', async () => {
                 if (confirm('Are you sure you want to clear your wishlist?')) {
@@ -746,36 +737,6 @@ if ($isLoggedIn) {
                     // Update wishlist count
                     updateWishlistCount();
                     updateWishlistItemCount();
-                } else {
-                    showToast('error', 'Error', result.message);
-                }
-            } catch (error) {
-                showToast('error', 'Error', 'Something went wrong. Please try again.');
-            } finally {
-                showLoading(false);
-            }
-        }
-        
-        async function addToCartFromWishlist(productId) {
-            showLoading(true);
-            
-            try {
-                const formData = new FormData();
-                formData.append('action', 'add_to_cart');
-                formData.append('product_id', productId);
-                formData.append('quantity', 1);
-                formData.append('session_id', getSessionId());
-                
-                const response = await fetch('cart.php', {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                const result = await response.json();
-                
-                if (result.success) {
-                    showToast('success', 'Added to Cart', 'Item added to your cart successfully!');
-                    updateCartCount();
                 } else {
                     showToast('error', 'Error', result.message);
                 }
